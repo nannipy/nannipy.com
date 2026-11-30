@@ -5,8 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import ReactMarkdown from "react-markdown";
-import rehypeRaw from "rehype-raw";
-import DOMPurify from "dompurify";
 import { Octokit } from "octokit";
 import { useSwipeable } from "react-swipeable";
 import type { ExperienceItem } from "../types";
@@ -53,17 +51,12 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
         const decodedContent = new TextDecoder().decode(
           Uint8Array.from(atob(response.data.content), (c) => c.charCodeAt(0))
         );
-        const withImages = decodedContent
-          .replace(
-            /<img([^>]+)src=["'](?!https?:\/\/)([^"']+)["']/g,
-            `<img$1src="https://raw.githubusercontent.com/${owner}/${repo}/HEAD/$2"`
-          )
-          .replace(
-            /!\[([^\]]*)\]\((?!https?:\/\/)([^)]+)\)/g,
-            `![$1](https://raw.githubusercontent.com/${owner}/${repo}/HEAD/$2)`
-          );
+        const withImages = decodedContent.replace(
+          /!\[([^\]]*)\]\((?!https?:\/\/)([^)]+)\)/g,
+          `![$1](https://raw.githubusercontent.com/${owner}/${repo}/HEAD/$2)`
+        );
 
-        setReadme(DOMPurify.sanitize(withImages));
+        setReadme(withImages);
         setReadmeLoading(false);
       })
       .catch(() => {
@@ -274,7 +267,7 @@ export default function ProjectDrawer({ project, onClose }: ProjectDrawerProps) 
                       FETCHING README FROM REPO...
                     </div>
                   ) : (
-                    <ReactMarkdown rehypePlugins={[rehypeRaw]}>
+                    <ReactMarkdown skipHtml>
                       {readme}
                     </ReactMarkdown>
                   )}
