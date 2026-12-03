@@ -1,5 +1,18 @@
 [
   {
+    "id": "StretchBar",
+    "name": "StretchBar",
+    "github": "https://github.com/nannipy/StretchBar",
+    "link": "https://github.com/nannipy/StretchBar",
+    "description": "Open source project on GitHub.",
+    "language": "Swift",
+    "stars": 0,
+    "updatedAt": "2026-12-03T16:13:21Z",
+    "pushedAt": "2026-12-03T15:16:35Z",
+    "topics": [],
+    "isFeatured": false
+  },
+  {
     "id": "opengym",
     "name": "OpenGym",
     "github": "https://github.com/nannipy/opengym",
